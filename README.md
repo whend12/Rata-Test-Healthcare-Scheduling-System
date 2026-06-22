@@ -20,20 +20,8 @@ RATA TEST - Sistem penjadwalan konsultasi healthcare berbasis microservices deng
 
 ## Instalasi & Setup
 
-### Use Docker Compose
-
 ```bash
-# Build dan run semua services
-docker-compose up --build
-
-# Run di background
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
+git clone https://github.com/whend12/Rata-Test-Healthcare-Scheduling-System
 ```
 
 ### Setup Manual
@@ -51,3 +39,21 @@ npm install
 npx prisma migrate dev --name init
 npm run start:dev
 ```
+
+
+### Use Docker Compose
+
+```bash
+# Build dan run semua services
+docker-compose up --build
+
+# Run di background
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+```
+
