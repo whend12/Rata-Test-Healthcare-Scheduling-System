@@ -1,0 +1,115 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateCustomerInput {
+  email: String!
+  name: String!
+}
+
+input CreateDoctorInput {
+  name: String!
+}
+
+input CreateScheduleInput {
+  customerId: String!
+  doctorId: String!
+  objective: String!
+  scheduledAt: String!
+}
+
+type Customer {
+  createdAt: DateTime!
+  email: String!
+  id: String!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type CustomerConnection {
+  nodes: [Customer!]!
+  page: Int!
+  pageSize: Int!
+  total: Int!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Doctor {
+  createdAt: DateTime!
+  id: String!
+  name: String!
+  updatedAt: DateTime!
+}
+
+type DoctorConnection {
+  nodes: [Doctor!]!
+  page: Int!
+  pageSize: Int!
+  total: Int!
+}
+
+type Mutation {
+  createCustomer(input: CreateCustomerInput!): Customer!
+  createDoctor(input: CreateDoctorInput!): Doctor!
+  createSchedule(input: CreateScheduleInput!): Schedule!
+  deleteCustomer(id: String!): Customer!
+  deleteDoctor(id: String!): Doctor!
+  deleteSchedule(id: String!): Schedule!
+  updateCustomer(input: UpdateCustomerInput!): Customer!
+  updateDoctor(input: UpdateDoctorInput!): Doctor!
+  updateSchedule(input: UpdateScheduleInput!): Schedule!
+}
+
+type Query {
+  customer(id: String!): Customer
+  customers(page: Int! = 1, pageSize: Int! = 10): CustomerConnection!
+  doctor(id: String!): Doctor
+  doctors(page: Int! = 1, pageSize: Int! = 10): DoctorConnection!
+  schedule(id: String!): Schedule
+  schedules(filter: ScheduleFilterInput, page: Int! = 1, pageSize: Int! = 10): ScheduleConnection!
+}
+
+type Schedule {
+  createdAt: DateTime!
+  customer: Customer
+  customerId: String!
+  doctor: Doctor
+  doctorId: String!
+  id: String!
+  objective: String!
+  scheduledAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ScheduleConnection {
+  nodes: [Schedule!]!
+  page: Int!
+  pageSize: Int!
+  total: Int!
+}
+
+input ScheduleFilterInput {
+  customerId: String
+  doctorId: String
+}
+
+input UpdateCustomerInput {
+  email: String
+  id: String!
+  name: String
+}
+
+input UpdateDoctorInput {
+  id: String!
+  name: String
+}
+
+input UpdateScheduleInput {
+  id: String!
+  objective: String
+  scheduledAt: String
+}
